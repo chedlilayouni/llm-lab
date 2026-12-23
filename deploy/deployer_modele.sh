@@ -3,7 +3,7 @@
 # Lancé par le pipeline (job deploy), depuis la racine du dépôt, sur l'instance.
 set -euo pipefail
 
-source deploy/modele.env
+source "${1:-deploy/modele.env}"              # profil à déployer : deploy/modele.env par défaut
 LLM_DIR=${LLM_DIR:-/opt/llm}                  # dossier de l'application sur l'instance
 DEPOT=$(pwd)                                  # copie du dépôt préparée par le pipeline
 NOM="$MODEL_NOM:$MODEL_VERSION"               # ex. eps-assistant:v1
